@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа — VIBE{% endblock %}
+
+{% block content %}
+<section class="section checkout-section">
+
+    <p class="subtitle">ALMOST YOURS</p>
+    <h1>ОФОРМЛЕНИЕ ЗАКАЗА</h1>
+
+    <p class="section-description">
+        Проверь данные доставки и подтверди заказ.
+    </p>
+
+    <div class="checkout-form">
+
+        <label>Имя</label>
+        <p>{{ user['name'] }}</p>
+
+        <label>Электронная почта</label>
+        <p>{{ user['email'] }}</p>
+
+        <label>Номер телефона</label>
+        <p>{{ user['phone'] }}</p>
+
+        <label>Адрес доставки</label>
+        <p>{{ user['address'] }}</p>
+
+        <form action="{{ url_for('checkout') }}" method="POST">
+            <button type="submit" class="checkout-button">
+                ПОДТВЕРДИТЬ ЗАКАЗ
+            </button>
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

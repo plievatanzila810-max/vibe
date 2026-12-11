@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — VIBE{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <h1>СОЗДАТЬ АККАУНТ</h1>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Ваше имя"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Электронная почта"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Пароль"
+            required
+        >
+
+        <input
+            type="tel"
+            name="phone"
+            placeholder="Номер телефона"
+            required
+        >
+
+        <input
+            type="text"
+            name="address"
+            placeholder="Адрес доставки"
+            required
+        >
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+
+    </form>
+
+    <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+</section>
+{% endblock %}

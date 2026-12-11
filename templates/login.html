@@ -1,0 +1,23 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Вход — VIBE{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <h1>ВОЙТИ В АККАУНТ</h1>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="email" name="email" placeholder="Электронная почта" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit">ВОЙТИ</button>
+    </form>
+
+    <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

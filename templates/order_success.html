@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Заказ оформлен — VIBE{% endblock %}
+
+{% block content %}
+
+<section class="section success-section">
+
+    <p class="subtitle">THANK YOU FOR YOUR ORDER</p>
+
+    <h1>СПАСИБО ЗА ПОКУПКУ!</h1>
+    
+    <p>Номер твоего заказа: №{{ order_id }}</p>
+
+    <p class="success-message">
+        {{ name }}, твой заказ успешно оформлен.
+    </p>
+
+    <div class="order-information">
+
+        <h2>ИНФОРМАЦИЯ О ЗАКАЗЕ</h2>
+
+        <p><strong>Имя:</strong> {{ name }}</p>
+        <p><strong>Телефон:</strong> {{ phone }}</p>
+        <p><strong>Адрес:</strong> {{ address }}</p>
+
+        <h3>ТВОИ ТОВАРЫ</h3>
+
+        {% for item in products %}
+            <p>
+                {{ item.name }} — {{ item.quantity }} шт.
+                — {{ item.subtotal }} ₽
+            </p>
+        {% endfor %}
+
+        <h2 class="order-total">
+            ИТОГО: {{ total }} ₽
+        </h2>
+
+    </div>
+
+    <a href="{{ url_for('catalog') }}" class="shop-button">
+        ВЕРНУТЬСЯ В КАТАЛОГ
+    </a>
+
+</section>
+
+{% endblock %}

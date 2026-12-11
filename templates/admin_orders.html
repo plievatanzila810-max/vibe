@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Заказы — VIBE{% endblock %}
+
+{% block content %}
+
+<section class="section admin-section">
+
+    <p class="subtitle">VIBE MANAGEMENT</p>
+
+    <h1>ЗАКАЗЫ ПОКУПАТЕЛЕЙ</h1>
+
+    <a href="{{ url_for('admin_logout') }}" class="logout-button">
+    ВЫЙТИ ИЗ АККАУНТА
+</a>
+
+    <p class="section-description">
+        Здесь отображаются все оформленные заказы.
+    </p>
+
+    {% if orders %}
+
+        <div class="admin-orders">
+
+            {% for order in orders %}
+
+                <article class="admin-order">
+
+                    <div class="admin-order-header">
+                        <h2>Заказ №{{ order.id }}</h2>
+                        <p>
+                     <strong>Статус заказа:</strong>
+                    {{ order['status'] }}
+                    </p>
+                        <span>{{ order.total }} ₽</span>
+                    </div>
+
+                    <div class="admin-customer">
+                        <p><strong>Покупатель:</strong> {{ order.name }}</p>
+                        <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                        <p><strong>Адрес:</strong> {{ order.address }}</p>
+                    </div>
+
+                    <h3>Состав заказа:</h3>
+
+                    {% for item in order['items'] %}
+                        <div class="admin-order-item">
+                            <span>
+                                {{ item.product_name }}
+                                × {{ item.quantity }}
+                            </span>
+
+                            <span>{{ item.subtotal }} ₽</span>
+                        </div>
+                    {% endfor %}
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h2>ПОКА НЕТ ЗАКАЗОВ</h2>
+            <p>Когда покупатели оформят заказы, они появятся здесь.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

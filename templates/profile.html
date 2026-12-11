@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Мой профиль — VIBE{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <h1>МОЙ ПРОФИЛЬ</h1>
+
+    <p>Привет, {{ session['user_name'] }}!</p>
+
+    <p>Добро пожаловать в VIBE.</p>
+
+    <a href="{{ url_for('logout') }}">Выйти из аккаунта</a>
+</section>
+{% endblock %}

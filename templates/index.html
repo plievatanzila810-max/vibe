@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">NEW COLLECTION 2026</p>
+
+        <h1>YOUR STYLE.<br>YOUR RULES.</h1>
+
+        <p class="description">
+            Найди свой стиль вместе с VIBE.
+            Современная одежда для ярких образов.
+        </p>
+
+        <a href="/catalog" class="shop-button">
+            СМОТРЕТЬ КОЛЛЕКЦИЮ
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <p class="subtitle">CHOOSE YOUR STYLE</p>
+    <h2>ПОПУЛЯРНЫЕ ТОВАРЫ</h2>
+
+    <div class="products">
+        {% for item in products %}
+        <article class="product-card">
+            <img
+    class="product-image"
+    src="{{ url_for('static', filename='images/' + item.image) }}"
+    alt="{{ item.name }}"
+>
+
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.price }} ₽</p>
+
+            <a href="/product/{{ item.id }}">Подробнее</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

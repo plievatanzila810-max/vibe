@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Каталог — VIBE{% endblock %}
+
+{% block content %}
+
+<section class="section catalog-section">
+
+    <p class="subtitle">EXPLORE OUR COLLECTION</p>
+
+    <h1>КАТАЛОГ</h1>
+
+    <p class="section-description">
+        Найди вещи, которые подчеркнут твой стиль.
+        Выбирай, сочетай и создавай собственные образы.
+    </p>
+
+    <div class="products">
+
+        {% for item in products %}
+
+        <article class="product-card">
+
+            <img
+                class="product-image"
+                src="{{ url_for('static', filename='images/' + item.image) }}"
+                alt="{{ item.name }}"
+            >
+
+            <h3>{{ item.name }}</h3>
+
+            <p class="product-category">{{ item.category }}</p>
+
+            <p class="product-price">{{ item.price }} ₽</p>
+
+            <a href="{{ url_for('product', product_id=item.id) }}">
+                Подробнее
+            </a>
+
+            <a href="{{ url_for('add_to_cart', product_id=item.id) }}">
+                В корзину
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
